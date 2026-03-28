@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boutique da Carne</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Estilos para não afetar seu layout original */
+      #btn-ver-compras {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: none; /* Só aparece quando tiver itens */
+        border-radius: 50px;
+        padding: 15px 25px;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+      .qtd-seletor {
+        max-width: 80px;
+      }
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#header">
+    <header id="header">
+      <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container">
+          <a href="#inicio" class="navbar-brand">
+            <img
+              src="./assets/img/logo.png"
+              alt="Logo Boutique da Carne"
+              class="logo-img d-inline-block me-3"
+            />
+            Boutique da Carne
+          </a>
+          <button
+            type="button"
+            class="navbar-toggler"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            title="botão menu mobile"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <nav class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav nav-pills">
+              <li class="nav-item">
+                <a class="nav-link active" href="#inicio">Início</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#sobre">Sobre Nós</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#cardapio">Cardápio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contato">Contato</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio">
+        <div
+          id="carousel-carnes"
+          class="carousel carousel-fade slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="4000">
+              <img
+                src="./assets/img/image-03.png"
+                class="d-block w-100"
+                alt="Carnes nobres e cortes especiais"
+              />
+              <div class="carousel-caption">
+                <h5 class="h1">
+                  Tenha a melhor experiência em Carnes Nobres e Cortes Especiais
+                </h5>
+                <p>
+                  Você vai experimentar as melhores carnes do Brasil e do mundo.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img
+                src="./assets/img/linguica.png"
+                class="d-block w-100"
+                alt="Fachada da Boutique da Carne"
+              />
+              <div class="carousel-caption">
+                <h5 class="h1">Um ambiente pensado para você e sua família</h5>
+                <p>
+                  Nossa Boutique de Carnes foi pensado para te fornecer um
+                  ambiente confortável, tranquilo e leve.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img
+                src="./assets/img/chorizo.png"
+                class="d-block w-100"
+                alt="Carnes selecionadas de qualidade"
+              />
+              <div class="carousel-caption">
+                <h5 class="h1">Os melhores cortes</h5>
+                <p>
+                  Trabalhamos com Carnes selecionadas, da melhor qualidade, do
+                  jeito que você merece.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="4000">
+              <img
+                src="./assets/img/logo-boutique.png"
+                class="d-block w-100"
+                alt="Cortes especiais premium"
+              />
+              <div class="carousel-caption">
+                <p>Qualidade superior para o seu churrasco perfeito.</p>
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carousel-carnes"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carousel-carnes"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo</span>
+          </button>
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#carousel-carnes"
+              data-bs-slide-to="0"
+              class="active"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#carousel-carnes"
+              data-bs-slide-to="1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#carousel-carnes"
+              data-bs-slide-to="2"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#carousel-carnes"
+              data-bs-slide-to="3"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="py-5 bg-dark text-light">
+        <div class="container mb-5">
+          <figure class="text-center mb-5">
+            <blockquote class="blockquote">
+              <h3 class="fw-lighter fst-italic fs-3">
+                "Carnes nobres que transformam momentos em memórias
+                inesquecíveis."
+              </h3>
+            </blockquote>
+            <figcaption class="blockquote-footer fs-5">
+              Direção <cite>Boutique da Carne</cite>
+            </figcaption>
+          </figure>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="card h-100 shadow-sm">
+                <div class="row g-0">
+                  <div class="col-md-5">
+                    <img
+                      src="./assets/img/logo.png"
+                      alt="Carnes selecionadas"
+                      class="img-fluid rounded-start h-100"
+                      style="object-fit: cover"
+                    />
+                  </div>
+                  <div class="col-md-7">
+                    <div class="card-body">
+                      <h5
+                        class="fw-bold mb-3 fs-3"
+                        style="color: rgb(146, 100, 13)"
+                      >
+                        Paixão por Excelência
+                      </h5>
+                      <p class="card-text">
+                        Selecionamos os melhores cortes, maturamos com cuidado e
+                        entregamos qualidade excepcional. Venha experimentar!
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card h-100 shadow-sm">
+                <div class="row g-0">
+                  <div class="col-md-5">
+                    <img
+                      src="./assets/img/logo.png"
+                      alt="Time especializado"
+                      class="img-fluid rounded-start h-100"
+                      style="object-fit: cover"
+                    />
+                  </div>
+                  <div class="col-md-7">
+                    <div class="card-body">
+                      <h5
+                        class="fw-bold mb-3 fs-3"
+                        style="color: rgb(146, 100, 13)"
+                      >
+                        Time Especializado
+                      </h5>
+                      <p class="card-text">
+                        Nossos profissionais são mestres em cortes especiais e
+                        atendimento premium. Sua satisfação é nossa missão.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container-about bg-dark p-4 mt-5">
+            <h5 class="fst-italic text-center">
+              "Na Boutique da Carne você encontra cortes exclusivos, atendimento
+              personalizado e ambiente pensado para os amantes de churrasco.
+              Venha viver a experiência!"
+            </h5>
+          </div>
+        </div>
+      </section>
+
+      <section id="cardapio" class="pt-5">
+        <div class="container mt-5 mb-5">
+          <h2 class="fw-bold mb-5 text-center" style="color: rgb(180, 130, 20)">
+            Conheça nosso Cardápio
+          </h2>
+
+          <ul
+            class="nav nav-tabs justify-content-center border-0 mb-4"
+            id="tab-menu"
+            role="tablist"
+          >
+            <li class="nav-item">
+              <button
+                class="nav-link active btn-tab"
+                id="nobres-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#pane-nobres"
+                type="button"
+                role="tab"
+              >
+                Carnes Nobres
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link btn-tab"
+                id="especiais-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#pane-especiais"
+                type="button"
+                role="tab"
+              >
+                Cortes Especiais
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link btn-tab"
+                id="outros-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#pane-outros"
+                type="button"
+                role="tab"
+              >
+                Acompanhamentos
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div
+              class="tab-pane fade show active"
+              id="pane-nobres"
+              role="tabpanel"
+            >
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-3">
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/picanha-argentina.png"
+                      class="card-img-top"
+                      alt="Picanha Argentina"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Picanha Argentina</h5>
+                      <p class="card-text">R$ 89,90/kg</p>
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-secondary btn-adicionar w-100"
+                        data-nome="Picanha Argentina"
+                        data-preco="89.90"
+                      
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/picanha-grill.png"
+                      class="card-img-top"
+                      alt="Picanha Grill"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Picanha Grill</h5>
+                      <p class="card-text">R$ 79,90/kg</p>
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Picanha Grill"
+                        data-preco="79.90"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/bife-ancho.png"
+                      class="card-img-top"
+                      alt="Bife Ancho"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Bife Ancho</h5>
+                      <p class="card-text">R$ 75,00/kg</p>
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Bife Ancho"
+                        data-preco="75.00"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/chorizo.png"
+                      class="card-img-top"
+                      alt="Bife de Chorizo"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Bife de Chorizo</h5>
+                      <p class="card-text">R$ 72,90/kg</p>
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Bife de Chorizo"
+                        data-preco="72.90"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-especiais" role="tabpanel">
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-3">
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img src="./assets/img/tomahawk.png" class="card-img-top" />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Tomahawk</h5>
+                      <p class="card-text">R$ 110,00/kg</p>
+
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                       </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Tomahawk"
+                        data-preco="110.00"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/pernil-suino.png"
+                      class="card-img-top"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Pernil de Suíno</h5>
+                      <p class="card-text">R$ 30,00/kg</p>
+
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Pernil de Suíno"
+                        data-preco="30.00"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img src="./assets/img/linguica.png" class="card-img-top" />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Linguiça de Pernil</h5>
+                      <p class="card-text">R$ 25,00/kg</p>
+
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          onclick="ajustarQtd(this, -0.1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button                        
+                          class="btn btn-outline-light px-3"
+                          onclick="ajustarQtd(this, 0.1)"
+                        >
+                          +
+                        </>
+                      </div>
+
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Linguiça de Pernil"
+                        data-preco="25.00"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-outros" role="tabpanel">
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-3">
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/carvao-3kg.jpg"
+                      class="card-img-top"
+                      alt="Carvão"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Carvão 5kg</h5>
+                      <p class="card-text">R$ 25,00/un</p>
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, -1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, 1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Carvão 5kg"
+                        data-preco="25.00"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card card-menu h-100 border-0">
+                    <img
+                      src="./assets/img/cerveja.jpg"
+                      class="card-img-top"
+                      alt="Carvão"
+                    />
+                    <div class="card-body text-center">
+                      <h5 class="fw-bold text-white">Cerveja</h5>
+                      <p class="card-text">R$ 15,00/un</p>
+                      <div class="input-group mb-3 justify-content-center">
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, -1)"
+                        >
+                          -
+                        </button>
+                        <input
+                          type="number"
+                          class="form-control qtd-seletor"
+                          value="0"
+                          oninput="controlarBotao(this)"
+                        />
+                        <button
+                          class="btn btn-outline-light px-3"
+                          type="button"
+                          onclick="ajustarQtd(this, 1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-adicionar w-100"
+                        data-nome="Cerveja"
+                        data-preco="15.00"
+                      >
+                        Quero
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        function ajustarQtd(botao, mudanca) {
+          const input = botao.parentElement.querySelector(".qtd-seletor");
+          let valorAtual = parseFloat(input.value);
+          let novoValor = valorAtual + mudanca;
+
+          // Lógica de mínimo: 0.1 para carnes (mudança decimal) e 1 para produtos (mudança inteira)
+          const eDecimal = mudanca % 1 !== 0;
+          const min = eDecimal ? 0.1 : 1;
+
+          if (novoValor < min) novoValor = min;
+
+          // Formatação: 1 casa decimal para peso, 0 para unidades
+          input.value = eDecimal ? novoValor.toFixed(1) : novoValor.toFixed(0);
+        }
+      </script>
+
+      <style>
+        .qtd-seletor {
+          border-left: none !important;
+          border-right: none !important;
+          font-weight: bold;
+          max-width: 70px;
+        }
+        .input-group .btn-outline-light {
+          border-color: #444;
+        }
+        .card-menu .card-text.text-black {
+          text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Melhora leitura do preço */
+        }
+      </style>
+      <section id="contato" class="pt-5">
+        <div class="container mt-5">
+          <div class="row">
+            <div class="col-lg-6 col-md-12">
+              <h2 class="fw-bold text-center">Quer Falar conosco?</h2>
+              <form class="mt-5" id="form-contato-original">
+                <div class="col mb-2">
+                  <label for="nome" class="form-label">Nome:</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="nome"
+                    placeholder="digite seu nome"
+                  />
+                </div>
+                <div class="col mb-2">
+                  <label for="email" class="form-label">Email:</label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    id="email"
+                    placeholder="username@email.com"
+                  />
+                </div>
+                <div class="col mb-2">
+                  <label for="tel" class="form-label">Telefone:</label>
+                  <input class="form-control" type="tel" id="tel" />
+                </div>
+                <div class="col">
+                  <label for="mensagem" class="form-label">Sua mensagem:</label>
+                  <textarea id="mensagem" class="form-control"></textarea>
+                </div>
+                <button
+                  class="btn btn-success mt-3 mb-5 col-12"
+                  type="submit"
+                  id="btn-whatsapp"
+                >
+                  💬 Enviar via WhatsApp
+                </button>
+              </form>
+            </div>
+            <div class="col-lg-6 col-md-12">
+              <h2 class="fw-bold text-center">Saiba como chegar aqui!</h2>
+              <div class="row text-center">
+                <p>
+                  Te esperamos na Av. das Flores, 359 - Rio das Ostras, Rio de
+                  Janeiro - RJ, 22640-102
+                </p>
+                <div class="mapouter">
+                  <div class="gmap_canvas">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3792.0111146861077!2d-41.9149019!3d-22.4887651!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x964bd89f01684d%3A0x6d1c550207ae7764!2sA%C3%A7ougue%20Farias%20%C3%82ncora!5e1!3m2!1spt-BR!2sbr!4v1774635460249!5m2!1spt-BR!2sbr"
+                      width="600"
+                      height="450"
+                      style="border: 0"
+                      allowfullscreen=""
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center bg-dark p-5 mt-5 text-light">
+      <img
+        width="80"
+        src="./assets/img/Logo Montoni Tech Soluções.png"
+        alt="Logotipo do desenvolvedor"
+      />
+      <p class="mt-2 mb-0 fw-bold">
+        Montoni Tech Soluções | Transformando sua Experiência Tecnologia
+      </p>
+      <p>(22) 99799-2510</p>
+      <p>
+        Desenvolvido por <strong class="text-primary">Roberto Montoni</strong>
+      </p>
+    </footer>
+
+    <button
+      id="btn-ver-compras"
+      class="btn btn-success"
+      onclick="abrirModalCarrinho()"
+    >
+      🛒 Minhas Compras (<span id="contagem-carrinho">0</span>)
+    </button>
+
+    <div class="modal fade" id="modalCarrinho" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-dark text-white border-secondary">
+          <div class="modal-header border-secondary">
+            <h5 class="modal-title fw-bold" style="color: rgb(180, 130, 20)">
+              🛒 Finalizar Pedido
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="lista-carrinho-corpo" class="mb-3"></div>
+            <div
+              id="total-itens-modal"
+              class="text-end fw-bold fs-5 text-success mb-4"
+            ></div>
+
+            <h6 class="text-warning border-bottom border-secondary pb-2">
+              Dados de Entrega
+            </h6>
+            <form id="form-cadastro" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small">Nome Completo *</label>
+                <input
+                  type="text"
+                  id="cad-nome"
+                  class="form-control bg-dark text-white border-secondary"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">WhatsApp *</label>
+                <input
+                  type="text"
+                  id="cad-whatsapp"
+                  class="form-control bg-dark text-white border-secondary"
+                  placeholder="(22) 99999-9999"
+                  required
+                  maxlength="15"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">CPF *</label>
+                <input
+                  type="text"
+                  id="cad-cpf"
+                  class="form-control bg-dark text-white border-secondary"
+                  placeholder="000.000.000-00"
+                  required
+                  maxlength="14"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">CEP * (Busca automática)</label>
+                <input
+                  type="text"
+                  id="cad-cep"
+                  class="form-control bg-dark text-white border-secondary"
+                  placeholder="00.000-000"
+                  required
+                  maxlength="10"
+                  onblur="buscarCEP()"
+                />
+              </div>
+              <div class="col-md-9">
+                <label class="form-label small">Endereço *</label>
+                <input
+                  type="text"
+                  id="cad-rua"
+                  class="form-control bg-dark text-white border-secondary"
+                  required
+                />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small">Número *</label>
+                <input
+                  type="text"
+                  id="cad-numero"
+                  class="form-control bg-dark text-white border-secondary"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Bairro *</label>
+                <input
+                  type="text"
+                  id="cad-bairro"
+                  class="form-control bg-dark text-white border-secondary"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Complemento</label>
+                <input
+                  type="text"
+                  id="cad-complemento"
+                  class="form-control bg-dark text-white border-secondary"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-0">
+            <button class="btn btn-outline-light" data-bs-dismiss="modal">
+              Continuar Comprando
+            </button>
+            <button
+              class="btn btn-success fw-bold px-4"
+              onclick="validarEEnviar()"
+            >
+              Enviar Pedido para o WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+            let carrinho = [];
+      const numeroVenda = "5522997992510";
+
+      // 🔥 CONTROLA BOTÃO (FORA DO CLICK)
+      function controlarBotao(input) {
+        const botao = input.closest(".card-body").querySelector(".btn-adicionar");
+        const valor = parseFloat(input.value);
+
+        if (valor > 0) {
+          botao.disabled = false;
+          botao.classList.remove("btn-secondary");
+          botao.classList.add("btn-success");
+        } else {
+          botao.disabled = true;
+          botao.classList.remove("btn-success");
+          botao.classList.add("btn-secondary");
+        }
+      }
+
+      // 🔥 ADICIONAR AO CARRINHO
+      document.querySelectorAll(".btn-adicionar").forEach((botao) => {
+        botao.addEventListener("click", function () {
+          const nomeProd = this.getAttribute("data-nome");
+          const precoUnit = parseFloat(this.getAttribute("data-preco"));
+
+          const inputQtd = this.closest(".card-body").querySelector(".qtd-seletor");
+          const qtdProd = parseFloat(inputQtd.value);
+
+          const eDecimal = inputQtd.value.includes(".");
+          const sufixo = eDecimal ? "kg" : "un";
+
+          // 🔒 VALIDAÇÃO
+          if (isNaN(qtdProd) || qtdProd <= 0) {
+            alert("⚠️ Por favor, selecione a quantidade antes de adicionar!");
+            inputQtd.focus();
+            return;
+          }
+
+          // ✅ ADICIONA NO CARRINHO
+          const subtotal = precoUnit * qtdProd;
+
+          carrinho.push({
+            nome: nomeProd,
+            qtd: qtdProd,
+            preco: precoUnit,
+            subtotal: subtotal,
+            sufixo: sufixo,
+          });
+
+          atualizarBotaoFlutuante();
+          alert(`${nomeProd} adicionado!`);
+
+          // 🔄 RESETA
+          inputQtd.value = 0;
+          controlarBotao(inputQtd);
+        });
+      });
+
+      // 🔥 ATUALIZA BOTÃO FLUTUANTE
+      function atualizarBotaoFlutuante() {
+        const btn = document.getElementById("btn-ver-compras");
+        const cont = document.getElementById("contagem-carrinho");
+
+        cont.innerText = carrinho.length;
+        btn.style.display = carrinho.length > 0 ? "block" : "none";
+      }
+
+      // 🔥 ABRIR CARRINHO
+      function abrirModalCarrinho() {
+        const corpo = document.getElementById("lista-carrinho-corpo");
+        const totalItens = document.getElementById("total-itens-modal");
+
+        corpo.innerHTML = "";
+        let valorTotalGeral = 0;
+
+        carrinho.forEach((item, index) => {
+          valorTotalGeral += item.subtotal;
+
+          corpo.innerHTML += `
+            <div class="d-flex justify-content-between align-items-center mb-3 bg-secondary bg-opacity-10 p-2 rounded border border-secondary">
+              <div class="text-start">
+                <div class="fw-bold">${item.nome}</div>
+                <small>${item.qtd}${item.sufixo} x R$ ${item.preco.toFixed(2)}</small>
+              </div>
+              <div class="text-end">
+                <div class="text-success fw-bold">R$ ${item.subtotal.toFixed(2)}</div>
+                <button class="btn btn-sm btn-link text-danger p-0" onclick="removerItem(${index})">Remover</button>
+              </div>
+            </div>`;
+        });
+
+        totalItens.innerHTML = `
+          <div class="fs-5 text-white-50">Itens: ${carrinho.length}</div>
+          <div class="fs-4 text-success mt-2">Total: <strong>R$ ${valorTotalGeral.toFixed(2)}</strong></div>
+        `;
+
+        const modalElement = document.getElementById("modalCarrinho");
+        const bsModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        bsModal.show();
+      }
+
+      // 🔥 REMOVER ITEM
+      function removerItem(index) {
+        carrinho.splice(index, 1);
+        atualizarBotaoFlutuante();
+
+        if (carrinho.length > 0) {
+          abrirModalCarrinho();
+        } else {
+          bootstrap.Modal.getOrCreateInstance(
+            document.getElementById("modalCarrinho")
+          ).hide();
+        }
+      }
+            // 4. Máscaras de Input (WhatsApp, CPF, CEP)
+            function aplicarMascaras() {
+              const inputWhatsApp = document.getElementById("cad-whatsapp");
+              const inputCPF = document.getElementById("cad-cpf");
+              const inputCEP = document.getElementById("cad-cep");
+
+              inputWhatsApp.addEventListener("input", (e) => {
+                let x = e.target.value
+                  .replace(/\D/g, "")
+                  .match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+                e.target.value = !x[2]
+                  ? x[1]
+                  : "(" + x[1] + ") " + x[2] + (x[3] ? "-" + x[3] : "");
+              });
+
+              inputCPF.addEventListener("input", (e) => {
+                let x = e.target.value
+                  .replace(/\D/g, "")
+                  .match(/(\d{0,3})(\d{0,3})(\d{0,3})(\d{0,2})/);
+                e.target.value =
+                  x[1] +
+                  (x[2] ? "." + x[2] : "") +
+                  (x[3] ? "." + x[3] : "") +
+                  (x[4] ? "-" + x[4] : "");
+              });
+
+              inputCEP.addEventListener("input", (e) => {
+                let x = e.target.value
+                  .replace(/\D/g, "")
+                  .match(/(\d{0,2})(\d{0,3})(\d{0,3})/);
+                e.target.value =
+                  x[1] + (x[2] ? "." + x[2] : "") + (x[3] ? "-" + x[3] : "");
+              });
+            }
+
+            // 5. Busca CEP Automática
+            function buscarCEP() {
+              let cep = document.getElementById("cad-cep").value.replace(/\D/g, "");
+              if (cep.length === 8) {
+                fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                  .then((res) => res.json())
+                  .then((dados) => {
+                    if (!dados.erro) {
+                      document.getElementById("cad-rua").value = dados.logradouro;
+                      document.getElementById("cad-bairro").value = dados.bairro;
+                    }
+                  });
+              }
+            }
+
+            // 6. Validação e Envio para o WhatsApp
+            function validarEEnviar() {
+              const campos = [
+                "cad-nome",
+                "cad-whatsapp",
+                "cad-cpf",
+                "cad-cep",
+                "cad-rua",
+                "cad-numero",
+                "cad-bairro",
+              ];
+              let valido = true;
+
+              campos.forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el.value.trim()) {
+                  el.classList.add("is-invalid");
+                  valido = false;
+                } else {
+                  el.classList.remove("is-invalid");
+                }
+              });
+
+              if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+              }
+
+              if (!valido) {
+                alert("Por favor, preencha todos os campos obrigatórios (*)");
+                return;
+              }
+
+              processarEnvioWhatsApp();
+            }
+
+            function processarEnvioWhatsApp() {
+              const nome = document.getElementById("cad-nome").value;
+              const whatsapp = document.getElementById("cad-whatsapp").value;
+              const cpf = document.getElementById("cad-cpf").value;
+              const cep = document.getElementById("cad-cep").value;
+              const rua = document.getElementById("cad-rua").value;
+              const numero = document.getElementById("cad-numero").value;
+              const bairro = document.getElementById("cad-bairro").value;
+              const complemento = document.getElementById("cad-complemento").value;
+
+              let texto = `🥩 *NOVO PEDIDO - BOUTIQUE DA CARNE*\n`;
+              texto += `------------------------------------------\n\n`;
+
+              let totalGeral = 0;
+              texto += `🛒 *ITENS DO PEDIDO:*\n`;
+              carrinho.forEach((item) => {
+                texto += `• *${item.qtd}${item.sufixo}* ${item.nome}\n`;
+                texto += `  Subtotal: R$ ${item.subtotal.toFixed(2)}\n\n`;
+                totalGeral += item.subtotal;
+              });
+
+              texto += `------------------------------------------\n`;
+              texto += `💰 *VALOR TOTAL: R$ ${totalGeral.toFixed(2)}*\n`;
+              texto += `------------------------------------------\n\n`;
+
+              texto += `👤 *DADOS DO CLIENTE:* \n`;
+              texto += `*Nome:* ${nome}\n`;
+              texto += `*WhatsApp:* ${whatsapp}\n`;
+              texto += `*CPF:* ${cpf}\n`;
+              texto += `*CEP:* ${cep}\n`;
+              texto += `*Endereço:* ${rua}, ${numero}\n`;
+              texto += `*Bairro:* ${bairro}\n`;
+              if (complemento) texto += `*Comp.:* ${complemento}\n`;
+
+              texto += `\n⏰ _Enviado em: ${new Date().toLocaleString("pt-BR")}_`;
+
+              const url = `https://wa.me/${numeroVenda}?text=${encodeURIComponent(texto)}`;
+              window.open(url, "_blank");
+
+              // 🔥 LIMPA O CARRINHO DEPOIS DO ENVIO
+              carrinho = [];
+              atualizarBotaoFlutuante();
+            }
+
+            document.addEventListener("DOMContentLoaded", aplicarMascaras);
+    </script>
+  </body>
+</html>
